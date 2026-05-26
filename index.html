@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WeRent | Premium Leasing Hub Ecosystem</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            luxeIndigo: '#4f46e5',
+            luxeIndigoHover: '#4338ca',
+            luxeDark: '#0f172a',
+            luxeSlate: '#1e293b',
+            luxeBg: '#f8fafc'
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.6s ease-out forwards',
+            'slide-up': 'slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'scale-up': 'scaleUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideUp: { '0%': { transform: 'translateY(16px)', opacity: '0' }, '100%': { transform: 'translateY(0)', opacity: '1' } },
+            scaleUp: { '0%': { transform: 'scale(0.97)', opacity: '0' }, '100%': { transform: 'scale(1)', opacity: '1' } },
+          }
+        }
+      }
+    }
+  </script>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <style>
+    /* Premium Smooth Backdrop Transitions */
+    .hero-slide {
+      transition: opacity 1.5s ease-in-out, transform 8s linear;
+      transform: scale(1.02);
+    }
+    .hero-slide.active {
+      opacity: 0.35;
+      transform: scale(1.08);
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="bg-luxeBg text-luxeDark font-sans antialiased selection:bg-luxeIndigo selection:text-white overflow-x-hidden">
+
+  <header class="bg-white/80 backdrop-blur-xl border-b border-slate-200/50 sticky top-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <div class="flex items-center gap-12">
+        <a href="#" class="flex items-center gap-2 group">
+          <div class="w-9 h-9 bg-luxeIndigo text-white rounded-xl flex items-center justify-center font-bold shadow-md shadow-luxeIndigo/20 group-hover:rotate-6 transition-transform duration-300">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </div>
+          <span class="text-xl font-extrabold tracking-tight text-luxeDark">WeRent<span class="text-luxeIndigo font-black">.</span></span>
+        </a>
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-semibold text-slate-500">
+          <a href="#" class="text-luxeIndigo border-b-2 border-luxeIndigo pb-1">Rent Hub</a>
+          <a href="#" class="hover:text-luxeDark transition-colors">Commercial</a>
+          <a href="#" class="hover:text-luxeDark transition-colors">Industrial</a>
+          <a href="#" class="hover:text-luxeDark transition-colors">Retail</a>
+          <a href="#" class="hover:text-luxeDark transition-colors">Rural</a>
+          <a href="#" class="hover:text-luxeDark transition-colors">Find Agents</a>
+          <a href="#" class="hover:text-luxeDark transition-colors flex items-center gap-1">Resources <i data-lucide="chevron-down" class="w-3.5 h-3.5"></i></a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <button class="flex items-center gap-1.5 text-slate-500 hover:text-luxeDark font-semibold text-sm transition-colors relative group">
+          <i data-lucide="heart" class="w-4 h-4 text-slate-400 group-hover:text-rose-500 group-hover:fill-rose-500 transition-colors"></i> Saved
+          <span class="absolute -top-2 -right-3 bg-luxeIndigo text-white text-[10px] w-4 h-4 rounded-full flex items-center justify-center font-bold" id="saved-counter">0</span>
+        </button>
+        <button class="text-slate-600 hover:text-luxeDark font-semibold text-sm px-4 py-2 rounded-lg transition-all">
+          Sign In
+        </button>
+        <button class="bg-luxeDark hover:bg-luxeSlate text-white font-medium text-sm px-5 py-2.5 rounded-xl transition-all shadow-xs hover:shadow-md transform active:scale-95">
+          Get Started
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="relative bg-luxeDark text-white pt-24 pb-36 overflow-hidden min-h-[85vh] flex items-center">
+    
+    <div class="absolute inset-0 z-0 bg-slate-950">
+      <div id="slide-1" class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 mix-blend-luminosity active" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1600&q=80');"></div>
+      <div id="slide-2" class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 mix-blend-luminosity" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80');"></div>
+      <div id="slide-3" class="hero-slide absolute inset-0 bg-cover bg-center opacity-0 mix-blend-luminosity" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80');"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-luxeBg via-luxeDark/40 to-luxeDark/80 z-10"></div>
+    </div>
+    
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="max-w-3xl space-y-6 mb-16 text-center sm:text-left animate-slide-up">
+        <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full text-xs font-bold text-indigo-300 border border-white/10 shadow-lg">
+          <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse-slow"></span> Verified Australian Engine
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-white leading-tight">
+          Modern Leasing for <br><span class="bg-gradient-to-r from-indigo-400 to-violet-300 bg-clip-text text-transparent">Australian Property.</span>
+        </h1>
+        <p class="text-base sm:text-lg text-slate-300 max-w-xl font-normal leading-relaxed">
+          The curated unified digital hub built specifically for premium residential, commercial, industrial, retail, and rural rentals.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-3xl shadow-2xl shadow-slate-950/20 border border-slate-200/60 p-6 max-w-5xl mx-auto text-slate-900 space-y-6 relative animate-slide-up" style="animation-delay: 150ms;">
+        
+        <div class="flex gap-6 border-b border-slate-100 pb-0 relative">
+          <button onclick="switchTab(this, 'lease')" class="tab-btn text-luxeIndigo font-bold text-sm border-b-2 border-luxeIndigo pb-3 transition-all relative z-10">For Lease</button>
+          <button onclick="switchTab(this, 'rent')" class="tab-btn text-slate-400 hover:text-slate-600 font-semibold text-sm pb-3 transition-all relative z-10">For Rent</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end text-left">
+          
+          <div class="space-y-1.5 relative">
+            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Looking For</label>
+            <button onclick="toggleDropdown('dropdown-sector')" id="btn-sector" class="w-full bg-slate-50 border border-slate-200 hover:bg-slate-100/70 rounded-xl p-3.5 text-xs font-bold text-slate-700 flex items-center justify-between transition-all">
+              <span id="val-sector">Residential</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+            </button>
+            <div id="dropdown-sector" class="hidden absolute top-full left-0 w-full bg-white border border-slate-200 shadow-xl rounded-xl mt-2 z-50 p-1.5 animate-scale-up">
+              <div onclick="selectOption('sector', 'Residential')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">Residential</div>
+              <div onclick="selectOption('sector', 'Commercial')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">Commercial</div>
+              <div onclick="selectOption('sector', 'Industrial')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">Industrial</div>
+              <div onclick="selectOption('sector', 'Retail')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">Retail</div>
+              <div onclick="selectOption('sector', 'Rural')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">Rural</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 lg:col-span-1">
+            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Location</label>
+            <div class="relative">
+              <input type="text" id="input-location" placeholder="Suburb, city or postcode" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3.5 text-xs font-bold text-slate-700 placeholder:text-slate-400 focus:outline-none focus:border-luxeIndigo focus:bg-white transition-all" />
+              <i data-lucide="map-pin" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 relative">
+            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Property Type</label>
+            <button onclick="toggleDropdown('dropdown-type')" id="btn-type" class="w-full bg-slate-50 border border-slate-200 hover:bg-slate-100/70 rounded-xl p-3.5 text-xs font-bold text-slate-700 flex items-center justify-between transition-all">
+              <span id="val-type">Any Type</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+            </button>
+            <div id="dropdown-type" class="hidden absolute top-full left-0 w-full bg-white border border-slate-200 shadow-xl rounded-xl mt-2 z-50 p-1.5 animate-scale-up">
+              <div onclick="selectOption('type', 'Any Type')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">Any Type</div>
+              <div onclick="selectOption('type', 'Apartment')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">Apartment Unit</div>
+              <div onclick="selectOption('type', 'Office')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">Office Space</div>
+              <div onclick="selectOption('type', 'Warehouse')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">Warehouse</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 relative">
+            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Min Price</label>
+            <button onclick="toggleDropdown('dropdown-min')" id="btn-min" class="w-full bg-slate-50 border border-slate-200 hover:bg-slate-100/70 rounded-xl p-3.5 text-xs font-bold text-slate-700 flex items-center justify-between transition-all">
+              <span id="val-min">No Min</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+            </button>
+            <div id="dropdown-min" class="hidden absolute top-full left-0 w-full bg-white border border-slate-200 shadow-xl rounded-xl mt-2 z-50 p-1.5 animate-scale-up">
+              <div onclick="selectOption('min', 'No Min')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">No Min</div>
+              <div onclick="selectOption('min', '$500/wk')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">$500/wk</div>
+              <div onclick="selectOption('min', '$1,500/wk')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">$1,500/wk</div>
+            </div>
+          </div>
+
+          <div class="space-y-1.5 relative">
+            <label class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Max Price</label>
+            <button onclick="toggleDropdown('dropdown-max')" id="btn-max" class="w-full bg-slate-50 border border-slate-200 hover:bg-slate-100/70 rounded-xl p-3.5 text-xs font-bold text-slate-700 flex items-center justify-between transition-all">
+              <span id="val-max">No Max</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+            </button>
+            <div id="dropdown-max" class="hidden absolute top-full left-0 w-full bg-white border border-slate-200 shadow-xl rounded-xl mt-2 z-50 p-1.5 animate-scale-up">
+              <div onclick="selectOption('max', 'No Max')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">No Max</div>
+              <div onclick="selectOption('max', '$3,000/wk')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">$3,000/wk</div>
+              <div onclick="selectOption('max', '$6,000/wk')" class="p-2.5 text-xs font-semibold rounded-lg hover:bg-indigo-50 hover:text-luxeIndigo cursor-pointer">$6,000/wk</div>
+            </div>
+          </div>
+
+        </div>
+
+        <div class="flex justify-between items-center pt-4 border-t border-slate-100">
+          <div id="search-status" class="text-xs font-semibold text-slate-400 opacity-0 transition-opacity duration-300 flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping"></span> Simulating catalog match engine query...
+          </div>
+          <button onclick="runSearchSimulation()" class="w-full sm:w-auto bg-luxeIndigo hover:bg-luxeIndigoHover text-white font-bold h-12 px-8 rounded-xl flex items-center justify-center gap-2 shadow-md shadow-indigo-600/10 transition-all text-sm group transform active:scale-95">
+            <i data-lucide="search" class="w-4 h-4 group-hover:rotate-12 transition-transform"></i> Search Properties
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 relative z-20 -mt-8">
+    <div class="mb-10 text-center sm:text-left flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold text-luxeIndigo uppercase tracking-widest block mb-1">Market Portfolios</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-luxeDark">Browse Portfolios by Sector</h2>
+      </div>
+      <span class="text-xs font-bold text-slate-400 bg-slate-100 px-3 py-1 rounded-full"><span id="total-clicks">0</span> Clicks Logged This Session</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
+      
+      <div onclick="handleCategoryInteraction(this, 'Residential')" class="bg-white p-6 rounded-2xl border border-slate-200/60 hover:shadow-xl hover:border-luxeIndigo transition-all duration-300 group flex flex-col justify-between h-44 cursor-pointer transform hover:-translate-y-1">
+        <div class="w-11 h-11 bg-indigo-50 text-luxeIndigo rounded-xl flex items-center justify-center transition-transform group-hover:scale-110">
+          <i data-lucide="home" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-luxeDark group-hover:text-luxeIndigo transition-colors">Residential</h3>
+          <p class="text-slate-400 text-xs mt-0.5">12,458 Listings Available</p>
+        </div>
+      </div>
+
+      <div onclick="handleCategoryInteraction(this, 'Commercial')" class="bg-white p-6 rounded-2xl border border-slate-200/60 hover:shadow-xl hover:border-luxeIndigo transition-all duration-300 group flex flex-col justify-between h-44 cursor-pointer transform hover:-translate-y-1">
+        <div class="w-11 h-11 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110">
+          <i data-lucide="building" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-luxeDark group-hover:text-luxeIndigo transition-colors">Commercial</h3>
+          <p class="text-slate-400 text-xs mt-0.5">6,214 Listings Available</p>
+        </div>
+      </div>
+
+      <div onclick="handleCategoryInteraction(this, 'Industrial')" class="bg-white p-6 rounded-2xl border border-slate-200/60 hover:shadow-xl hover:border-luxeIndigo transition-all duration-300 group flex flex-col justify-between h-44 cursor-pointer transform hover:-translate-y-1">
+        <div class="w-11 h-11 bg-purple-50 text-purple-600 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110">
+          <i data-lucide="factory" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-luxeDark group-hover:text-luxeIndigo transition-colors">Industrial</h3>
+          <p class="text-slate-400 text-xs mt-0.5">4,892 Listings Available</p>
+        </div>
+      </div>
+
+      <div onclick="handleCategoryInteraction(this, 'Retail')" class="bg-white p-6 rounded-2xl border border-slate-200/60 hover:shadow-xl hover:border-luxeIndigo transition-all duration-300 group flex flex-col justify-between h-44 cursor-pointer transform hover:-translate-y-1">
+        <div class="w-11 h-11 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-luxeDark group-hover:text-luxeIndigo transition-colors">Retail</h3>
+          <p class="text-slate-400 text-xs mt-0.5">2,731 Listings Available</p>
+        </div>
+      </div>
+
+      <div onclick="handleCategoryInteraction(this, 'Rural')" class="bg-white p-6 rounded-2xl border border-slate-200/60 hover:shadow-xl hover:border-luxeIndigo transition-all duration-300 group flex flex-col justify-between h-44 cursor-pointer transform hover:-translate-y-1">
+        <div class="w-11 h-11 bg-orange-50 text-orange-600 rounded-xl flex items-center justify-center transition-transform group-hover:scale-110">
+          <i data-lucide="sprout" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm text-luxeDark group-hover:text-luxeIndigo transition-colors">Rural</h3>
+          <p class="text-slate-400 text-xs mt-0.5">1,246 Listings Available</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="bg-luxeDark text-white py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-xl mb-12">
+        <p class="text-xs font-bold text-indigo-400 uppercase tracking-widest mb-1">Architecture Summary</p>
+        <h3 class="text-2xl font-bold tracking-tight">Engine Technical Configurations</h3>
+      </div>
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        
+        <div class="space-y-2">
+          <div class="text-luxeIndigo font-bold text-sm flex items-center gap-2"><i data-lucide="terminal" class="w-4 h-4"></i> Frontend Engine</div>
+          <h4 class="font-bold text-sm text-slate-200">Next.js & Tailwind CSS</h4>
+          <p class="text-slate-400 text-xs leading-relaxed">Server-side rendering setup provides faster index parsing speeds keeping content loading limits under 2 seconds.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-emerald-400 font-bold text-sm flex items-center gap-2"><i data-lucide="database" class="w-4 h-4"></i> Database Layer</div>
+          <h4 class="font-bold text-sm text-slate-200">PostgreSQL + PostGIS</h4>
+          <p class="text-slate-400 text-xs leading-relaxed">Integrated geographical spatial mapping protocols support high-performance localized geometry calculations.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-purple-400 font-bold text-sm flex items-center gap-2"><i data-lucide="key-round" class="w-4 h-4"></i> Identity Engine</div>
+          <h4 class="font-bold text-sm text-slate-200">NextAuth Verification</h4>
+          <p class="text-slate-400 text-xs leading-relaxed">Robust session management layer protects corporate agency listings and secures private tenant profile rows.</p>
+        </div>
+
+        <div class="space-y-2">
+          <div class="text-orange-400 font-bold text-sm flex items-center gap-2"><i data-lucide="globe" class="w-4 h-4"></i> SEO Schema Map</div>
+          <h4 class="font-bold text-sm text-slate-200">Structured JSON-LD</h4>
+          <p class="text-slate-400 text-xs leading-relaxed">Schema microdata components are embedded automatically, boosting organic search visibility across Australian markets.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Initialize Lucide SVG Vector Symbols
+    lucide.createIcons();
+
+    // Session Metrics Counters Initialization
+    let totalClicks = 0;
+    let savedItems = 0;
+
+    // 🌅 1. AUTOMATIC BACKGROUND BACKDROP IMMERSIVE SLIDESHOW ENGINE
+    let currentSlide = 1;
+    const totalSlides = 3;
+
+    setInterval(() => {
+      document.getElementById(`slide-${currentSlide}`).classList.remove('active');
+      currentSlide = currentSlide >= totalSlides ? 1 : currentSlide + 1;
+      document.getElementById(`slide-${currentSlide}`).classList.add('active');
+    }, 5000);
+
+    // 🔀 2. ANIMATED PLATFORM TAB NAVIGATION TOGGLE ACTION
+    function switchTab(element, mode) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('text-luxeIndigo', 'border-b-2', 'border-luxeIndigo');
+        btn.classList.add('text-slate-400', 'font-semibold');
+      });
+      element.classList.add('text-luxeIndigo', 'border-b-2', 'border-luxeIndigo');
+      element.classList.remove('text-slate-400');
+    }
+
+    // 🔽 3. DROPDOWN COMPONENT CONTROLLER ARCHITECTURE
+    function toggleDropdown(dropdownId) {
+      const target = document.getElementById(dropdownId);
+      const isHidden = target.classList.contains('hidden');
+      
+      // Close all open dropdown panels safely first
+      document.querySelectorAll('[id^="dropdown-"]').forEach(dropdown => {
+        dropdown.classList.add('hidden');
+        dropdown.previousElementSibling.querySelector('[data-lucide="chevron-down"]')?.classList.remove('rotate-180');
+      });
+
+      if (isHidden) {
+        target.classList.remove('hidden');
+        target.previousElementSibling.querySelector('[data-lucide="chevron-down"]').classList.add('rotate-180');
+      }
+    }
+
+    function selectOption(type, textValue) {
+      // Set value layout target element update text context 
+      document.getElementById(`val-${type}`).innerText = textValue;
+      // Close dropdown window panel layer block target wrapper
+      document.getElementById(`dropdown-${type}`).classList.add('hidden');
+      document.getElementById(`btn-${type}`).querySelector('[data-lucide="chevron-down"]').classList.remove('rotate-180');
+    }
+
+    // Global document outside pointer event context event close trigger logic block
+    document.addEventListener('click', function(e) {
+      if (!e.target.closest('#btn-sector') && !e.target.closest('#dropdown-sector') &&
+          !e.target.closest('#btn-type') && !e.target.closest('#dropdown-type') &&
+          !e.target.closest('#btn-min') && !e.target.closest('#dropdown-min') &&
+          !e.target.closest('#btn-max') && !e.target.closest('#dropdown-max')) {
+        document.querySelectorAll('[id^="dropdown-"]').forEach(d => d.classList.add('hidden'));
+        document.querySelectorAll('.rotate-180').forEach(icon => icon.classList.remove('rotate-180'));
+      }
+    });
+
+    // 🚀 4. SIMULATION LOGIC: RUNNING SEARCH QUERIES
+    function runSearchSimulation() {
+      const statusEl = document.getElementById('search-status');
+      statusEl.classList.remove('opacity-0');
+      statusEl.classList.add('opacity-100');
+      
+      setTimeout(() => {
+        statusEl.classList.remove('opacity-100');
+        statusEl.classList.add('opacity-0');
+        alert(`Search processed successfully!\nSector: ${document.getElementById('val-sector').innerText}\nLocation: ${document.getElementById('input-location').value || 'All Australia'}\nType: ${document.getElementById('val-type').innerText}`);
+      }, 1500);
+    }
+
+    // 💎 5. MICRO-INTERACTIONS AND SESSION TRACKING CAPABILITIES
+    function handleCategoryInteraction(cardElement, sectorName) {
+      totalClicks++;
+      document.getElementById('total-clicks').innerText = totalClicks;
+      
+      // Add a snappy click animation feedback wave row
+      cardElement.classList.add('scale-95', 'border-indigo-500');
+      setTimeout(() => {
+        cardElement.classList.remove('scale-95');
+      }, 150);
+
+      // Dynamically select sector options into form engine
+      selectOption('sector', sectorName);
+      
+      // Increment saved element count simulated state tracking feature context
+      savedItems++;
+      document.getElementById('saved-counter').innerText = savedItems;
+    }
+  </script>
+</body>
+</html>
